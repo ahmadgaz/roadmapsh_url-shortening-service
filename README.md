@@ -1,24 +1,27 @@
-# README
+# URL Shortening Service
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+https://roadmap.sh/projects/url-shortening-service
 
-Things you may want to cover:
+## Get Started
 
-* Ruby version
+1. Make sure you have installed Ruby on Rails v8.1.1
 
-* System dependencies
+2. Run migrations
 
-* Configuration
+    ```bash
+    bin/rails db:migrate
+    ```
 
-* Database creation
+3. Run the server
 
-* Database initialization
+    ```bash
+    bin/rails server
+    ```
 
-* How to run the test suite
+4. Use `curl` to interact with the server.
 
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+    ```bash
+    curl -X POST http://localhost:3000/shorten \            
+    -H "Content-Type: application/json" \
+    -d '{ "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "short_code": "abc123" }
+    ```
